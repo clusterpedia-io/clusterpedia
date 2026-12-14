@@ -535,23 +535,23 @@ const ownerPolicyIndex = "ownerpolicy"
 var _ cache.IndexFunc = ownerPolicyIndexFunc
 
 func ownerPolicyIndexFunc(obj interface{}) ([]string, error) {
-	meta, err := meta.Accessor(obj)
+	metaObj, err := meta.Accessor(obj)
 	if err != nil {
-		return []string{""}, fmt.Errorf("object has no meta: %v", err)
+		return nil, fmt.Errorf("object has no meta: %w", err)
 	}
 
-	ref := metav1.GetControllerOfNoCopy(meta)
-	if ref == nil {
-		return []string{""}, nil
+	ref := metav1.GetControllerOfNoCopy(metaObj)
+	if ref == nil || ref.Name == "" {
+		return nil, nil
 	}
 
 	refGR, err := schema.ParseGroupVersion(ref.APIVersion)
 	if err != nil {
-		return []string{""}, fmt.Errorf("parse ref apisversion failed")
+		return nil, nil
 	}
 
 	if refGR.Group != policyv1alpha1.GroupName || ref.Kind != "ClusterImportPolicy" {
-		return []string{""}, fmt.Errorf("lifecycle not has controller")
+		return nil, nil
 	}
 
 	return []string{ref.Name}, nil
