@@ -15,12 +15,17 @@ func TestParseFields(t *testing.T) {
 		".spec.containers[].name",
 		".spec.containers[0].name",
 		".field1['prefix.listed'][0].field2",
+		".metadata.labels['a']",
+		".metadata.labels.'a'",
+		".metadata.labels[\"a\"]",
 	}
 	testBadStrings := []string{
 		"[]",
 		"[0]",
 		".metadata.annotations[test.io]",
 		".metadata.annotations['test.io'.go]",
+		".metadata.labels['']",
+		".metadata.labels.''",
 	}
 
 	for _, test := range testGoodStrings {
@@ -44,6 +49,7 @@ func TestSelectorParse(t *testing.T) {
 		".metadata.annotations['test.io'] in (value1,value2),.spec.replica=3",
 		"metadata.annotations.'test.io'==value1",
 		"!metadata.annotation['test.io']",
+		"metadata.labels['a']==value1",
 		"spec.containers[].name!=container1",
 		".spec.containers[].name==container1",
 		".spec.containers[1].name in (container1,container2)",

@@ -297,7 +297,7 @@ func parseFields(key string, fields []Field) ([]Field, error) {
 			switch rightSquIndex {
 			case -1:
 				return nil, fmt.Errorf("not found right '%c'", wrap)
-			case 1:
+			case 0:
 				return nil, fmt.Errorf("empty field %c%c", wrap, wrap)
 			case len(inSquKey) - 1:
 				fields = append(fields, NewField(parentPath, inSquKey[0:rightSquIndex]))
@@ -334,7 +334,7 @@ func parseFields(key string, fields []Field) ([]Field, error) {
 		if rightIndex == -1 {
 			return nil, fmt.Errorf("not found right '%c'", wrap)
 		}
-		if rightIndex == 1 {
+		if rightIndex == 0 {
 			return nil, fmt.Errorf("empty field %c%c", wrap, wrap)
 		}
 
