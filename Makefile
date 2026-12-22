@@ -16,6 +16,12 @@ ifeq ($(GIT_DIFF), 1)
 	BUILDER_IMAGE_TAG := $(BUILDER_IMAGE_TAG)-dirty
 endif
 
+# With the containerd image store (default since Docker 29), the default provenance
+# attestation turns single-platform images into manifest lists, which
+# `docker manifest create` rejects.
+BUILDX_NO_DEFAULT_ATTESTATIONS ?= 1
+export BUILDX_NO_DEFAULT_ATTESTATIONS
+
 HOSTARCH = $(shell go env GOHOSTARCH)
 
 all: apiserver binding-apiserver clustersynchro-manager controller-manager internalstorage-schema
