@@ -94,7 +94,7 @@ func InterpretMysqlError(key string, err error) error {
 		return err
 	}
 
-	_, ok := recoverableMysqlErrNumbers.Load(mysqlErr.Number)
+	_, ok := recoverableMysqlErrNumbers.Load(int(mysqlErr.Number))
 	if ok {
 		return storage.NewRecoverableException(err)
 	}
